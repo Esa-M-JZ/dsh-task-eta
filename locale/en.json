@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Task ETA & Reminders",
+    "description": "Shows an estimated turn duration at start, a live progress bar with elapsed/remaining time and step count, 10/30-minute check-back reminders, and a completion chime with a desktop notification. Requires dsh-work-status."
+  }
+}
