@@ -2,7 +2,9 @@
 
 DeepSeek Harness（DSH）插件：**点下开始就知道这轮任务大概要多久，到点提醒你回来看看，结束时响铃叫你**。
 
-> 自建的第一个 DSH 插件（Skill）。配合 [dsh-work-status](https://github.com/xsllo425/dsh-work-status) 一起使用。
+> 社区自建的第一个 DSH 插件（Skill），由 [Esa-M-JZ](https://github.com/Esa-M-JZ) 开发。配合 [dsh-work-status](https://github.com/xsllo425/dsh-work-status) 一起使用。
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ![任务进行中](docs/start.png)
 
@@ -49,27 +51,29 @@ DSH 原生只在这轮任务**结束之后**告诉你"用时 2 分 15 秒"；模
 
 ## 安装
 
-前提：DSH 0.3.0+，并且已安装 **dsh-work-status**（提供 `workStatus` 会话投影；没有它本插件拿不到"第几步 / 是否进行中"，不会显示任何内容）。
+前提：DSH 0.3.0+，并先装配套插件 **dsh-work-status**（提供 `workStatus` 会话投影；没有它本插件拿不到"第几步 / 是否进行中"，不会显示任何内容）。
 
 ```bash
-# 1. 准备 DSH 自带的 pnpm 与 profile 目录
-DSH_PNPM="C:/Users/<你>/AppData/Local/Programs/DeepSeek Harness/resources/runtime/primary-runtime/dependencies/pnpm/bin/pnpm.mjs"
-DSH_NODE="C:/Users/<你>/AppData/Local/Programs/DeepSeek Harness/resources/runtime/primary-runtime/dependencies/node/bin/node.exe"
-PROFILE="C:/Users/<你>/.dsh/profiles/desktop"
+# 1. 装配套插件 dsh-work-status（从 npm）
+dsh plugin --profile desktop add dsh-work-status
 
-# 2. 下载本插件的 release tgz（以及 dsh-work-status 的 release tgz）到 ~/.dsh/plugin-packages/
-#    https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.0/dsh-task-eta-0.1.0.tgz
-
-# 3. 装进 profile（hoisted node_modules）
-cd "$PROFILE"
-"$DSH_NODE" "$DSH_PNPM" add "file:C:/Users/<你>/.dsh/plugin-packages/dsh-task-eta-0.1.0.tgz"
-"$DSH_NODE" "$DSH_PNPM" add "file:C:/Users/<你>/.dsh/plugin-packages/dsh-work-status-0.17.1.tgz"
-
-# 4. 把两个包名加进 profile package.json 的 dsh.profile.bundles 数组
-#    "dsh-work-status", "dsh-task-eta"
-
-# 5. 完全退出并重启 DeepSeek Harness（host 侧插件需要重启才加载）
+# 2. 装本插件（GitHub Release 的 tgz，pnpm 直接支持 URL）
+dsh plugin --profile desktop add https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.0/dsh-task-eta-0.1.0.tgz
 ```
+
+> - 上面两条用的是 `dsh plugin` 的原生命令：它把参数原样转发给 profile 目录里的 pnpm。已用 DSH 自带 pnpm 实测：Release tgz URL 5 秒装完，`github:Esa-M-JZ/dsh-task-eta` 也能装（需要你的 git 能访问 github.com）。
+> - `dsh` 不在 PATH 时，用安装目录里的 `resources/runtime/cli/bin/dsh.cmd`。
+> - 也可以把 tgz 下到本地后装：`dsh plugin --profile desktop add file:<tgz 路径>`。
+> - 本包发布到 npm 之后，第 2 条可直接写成 `dsh plugin --profile desktop add dsh-task-eta`。
+> - 本机验证用的是 dsh-work-status 0.17.1；npm 上的 0.12.3 的 `workStatus` 字段（`phase / startedAt / endedAt / turn / step / todos`）与 0.17.1 一致。
+
+3. 编辑 `~/.dsh/profiles/desktop/package.json`，在 `dsh.profile.bundles` 数组里加入 `"dsh-work-status"` 和 `"dsh-task-eta"`（已存在则跳过）：
+
+   ```json
+   "bundles": [..., "dsh-work-status", "dsh-task-eta"]
+   ```
+
+4. 完全退出并重启 DeepSeek Harness（host 侧插件需要重启才加载）。
 
 安装后在 DSH「插件」页应能看到「任务预计与提醒」，并显示「1 个组件 · 运行中」。
 
