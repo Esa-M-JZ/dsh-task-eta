@@ -1,5 +1,7 @@
 # dsh-task-eta
 
+[![npm version](https://img.shields.io/npm/v/dsh-task-eta.svg)](https://www.npmjs.com/package/dsh-task-eta) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 DeepSeek Harness（DSH）插件：**点下开始就知道这轮任务大概要多久，到点提醒你回来看看，结束时响铃叫你**。
 
 > 社区自建的第一个 DSH 插件（Skill），由 [Esa-M-JZ](https://github.com/Esa-M-JZ) 开发。配合 [dsh-work-status](https://github.com/xsllo425/dsh-work-status) 一起使用。
@@ -54,17 +56,15 @@ DSH 原生只在这轮任务**结束之后**告诉你"用时 2 分 15 秒"；模
 前提：DSH 0.3.0+，并先装配套插件 **dsh-work-status**（提供 `workStatus` 会话投影；没有它本插件拿不到"第几步 / 是否进行中"，不会显示任何内容）。
 
 ```bash
-# 1. 装配套插件 dsh-work-status（从 npm）
+# 1. 装配套插件 dsh-work-status
 dsh plugin --profile desktop add dsh-work-status
 
-# 2. 装本插件（GitHub Release 的 tgz，pnpm 直接支持 URL）
-dsh plugin --profile desktop add https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.0/dsh-task-eta-0.1.0.tgz
+# 2. 装本插件（已发布到 npm）
+dsh plugin --profile desktop add dsh-task-eta
 ```
 
-> - 上面两条用的是 `dsh plugin` 的原生命令：它把参数原样转发给 profile 目录里的 pnpm。已用 DSH 自带 pnpm 实测：Release tgz URL 5 秒装完，`github:Esa-M-JZ/dsh-task-eta` 也能装（需要你的 git 能访问 github.com）。
-> - `dsh` 不在 PATH 时，用安装目录里的 `resources/runtime/cli/bin/dsh.cmd`。
-> - 也可以把 tgz 下到本地后装：`dsh plugin --profile desktop add file:<tgz 路径>`。
-> - 本包发布到 npm 之后，第 2 条可直接写成 `dsh plugin --profile desktop add dsh-task-eta`。
+> - 上面两条用的是 `dsh plugin` 原生命令（参数转发给 profile 目录里的 pnpm）。`dsh` 不在 PATH 时，用安装目录里的 `resources/runtime/cli/bin/dsh.cmd`。
+> - npm 包页面：<https://www.npmjs.com/package/dsh-task-eta>。备用安装方式：`dsh plugin --profile desktop add https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.0/dsh-task-eta-0.1.0.tgz`，或把 tgz 下到本地后 `dsh plugin --profile desktop add file:<tgz 路径>`。
 > - 本机验证用的是 dsh-work-status 0.17.1；npm 上的 0.12.3 的 `workStatus` 字段（`phase / startedAt / endedAt / turn / step / todos`）与 0.17.1 一致。
 
 3. 编辑 `~/.dsh/profiles/desktop/package.json`，在 `dsh.profile.bundles` 数组里加入 `"dsh-work-status"` 和 `"dsh-task-eta"`（已存在则跳过）：
