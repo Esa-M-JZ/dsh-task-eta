@@ -53,7 +53,7 @@ DSH 原生只在这轮任务**结束之后**告诉你"用时 2 分 15 秒"；模
 
 ## 安装
 
-前提：DSH 0.3.0+，并先装配套插件 **dsh-work-status**（提供 `workStatus` 会话投影；没有它本插件拿不到"第几步 / 是否进行中"，不会显示任何内容）。
+前提：DSH 0.3.0+（已在 DSH 0.4.0-rc.1 上验证），并先装配套插件 **dsh-work-status**（提供 `workStatus` 会话投影；没有它本插件拿不到"第几步 / 是否进行中"，不会显示任何内容）。
 
 ```bash
 # 1. 装配套插件 dsh-work-status
@@ -64,7 +64,7 @@ dsh plugin --profile desktop add dsh-task-eta
 ```
 
 > - 上面两条用的是 `dsh plugin` 原生命令（参数转发给 profile 目录里的 pnpm）。`dsh` 不在 PATH 时，用安装目录里的 `resources/runtime/cli/bin/dsh.cmd`。
-> - npm 包页面：<https://www.npmjs.com/package/dsh-task-eta>。备用安装方式：`dsh plugin --profile desktop add https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.0/dsh-task-eta-0.1.0.tgz`，或把 tgz 下到本地后 `dsh plugin --profile desktop add file:<tgz 路径>`。
+> - npm 包页面：<https://www.npmjs.com/package/dsh-task-eta>。备用安装方式：`dsh plugin --profile desktop add https://github.com/Esa-M-JZ/dsh-task-eta/releases/download/v0.1.1/dsh-task-eta-0.1.1.tgz`，或把 tgz 下到本地后 `dsh plugin --profile desktop add file:<tgz 路径>`。
 > - 本机验证用的是 dsh-work-status 0.17.1；npm 上的 0.12.3 的 `workStatus` 字段（`phase / startedAt / endedAt / turn / step / todos`）与 0.17.1 一致。
 
 3. 编辑 `~/.dsh/profiles/desktop/package.json`，在 `dsh.profile.bundles` 数组里加入 `"dsh-work-status"` 和 `"dsh-task-eta"`（已存在则跳过）：
@@ -87,6 +87,8 @@ dsh plugin --profile desktop add dsh-task-eta
 
 ## 兼容性与限制
 
+- **DSH 版本范围**：`engines.dsh` 为 `>=0.3.0-rc.2`（不设上限）。DSH 启动时会按 `engines.dsh` 判断插件是否兼容，不满足就**整个插件静默跳过**（界面不出现、不报错），所以 0.1.0 写的 `^0.3.0-rc.2` 在 DSH 0.4 上一度让插件“消失”；0.1.1 起改为开放下限，DSH 0.4.x / 0.5.x 都不会再被跳过。若未来 DSH 真的改了插件 API，会再发新版适配，而不是靠版本号提前把插件挡掉。
+
 - **响铃仅 Windows**：通过 PowerShell `System.Media.SoundPlayer` 播放系统自带 wav；其他系统上其他功能正常，只是没有声音。
 - **到点提醒依赖 DSH 正在运行**：计时存在 localStorage；如果到点时 DSH 是关着的，15 分钟内重新打开会立刻补响一次，超过 15 分钟则静默丢弃（避免几小时后突然响）。
 - **桌面通知**：需要系统允许 DSH 发通知；如果之前拒绝过，需要到系统通知设置里给 DSH 打开。
@@ -98,7 +100,7 @@ dsh plugin --profile desktop add dsh-task-eta
 git clone https://github.com/Esa-M-JZ/dsh-task-eta.git
 cd dsh-task-eta
 npm test        # node --test：估算/格式化/提醒存储共 16 个用例
-npm pack        # 生成 dsh-task-eta-0.1.0.tgz
+npm pack        # 生成 dsh-task-eta-0.1.1.tgz
 ```
 
 结构：

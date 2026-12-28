@@ -1,6 +1,6 @@
 {
   "name": "dsh-task-eta",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness plugin: estimated turn duration at start, live progress bar with step count, check-back reminders and a completion chime. DSH 插件：本轮预计耗时、进度条、定时回看提醒与完成响铃。",
   "license": "MIT",
   "author": "Esa-M-JZ",
@@ -20,6 +20,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "scripts/import-history.mjs"
   ],
@@ -33,7 +34,7 @@
     "notification"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": ">=0.3.0-rc.2"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"
