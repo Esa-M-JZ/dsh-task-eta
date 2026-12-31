@@ -10,6 +10,39 @@ DeepSeek Harness（DSH）插件：**点下开始就知道这轮任务大概要�
 
 ![任务进行中](docs/start.png)
 
+## English quick start
+
+**DSH Task ETA** is a DeepSeek Harness Desktop plugin, not a generic standalone Agent Skill. It estimates the length of a turn from recent completed turns, displays elapsed/estimated time, supports check-back reminders, and offers a completion chime.
+
+- Latest stable package on npm as checked on 2026-12-31: [dsh-task-eta@0.1.1](https://www.npmjs.com/package/dsh-task-eta/v/0.1.1).
+- Release and installable tarball: [v0.1.1 release](https://github.com/Esa-M-JZ/dsh-task-eta/releases/tag/v0.1.1).
+- DSH community listing: [Open Plugin Market](https://dshopen.org/plugins/dsh-task-eta/). If a listing still offers v0.1.0, use v0.1.1 from the verified npm package or release: v0.1.1 fixes the older DSH version restriction.
+
+### Install on DSH Desktop
+
+The plugin requires the companion `dsh-work-status` plugin, which supplies the current turn's progress information. Use the DSH Desktop bundled CLI for its desktop profile:
+
+```sh
+dsh plugin --profile desktop add dsh-work-status
+dsh plugin --profile desktop add dsh-task-eta@0.1.1
+```
+
+In your desktop profile's package.json, ensure `dsh.profile.bundles` includes both `dsh-work-status` and `dsh-task-eta`; preserve existing entries. Fully restart DSH so the host-side plugins load. The original installation section below has more details and the local tarball alternative.
+
+### What to expect and how to troubleshoot
+
+| Symptom | First thing to check |
+| --- | --- |
+| No ETA row appears | Confirm v0.1.1 is installed, both bundles are enabled and `dsh-work-status` supplies its `workStatus` projection. The v0.1.0 engine range could silently skip the plugin on DSH 0.4. |
+| No estimate on a new installation | There may not be enough completed-turn history yet. The estimate is a historical median, not a prediction from the current model. |
+| No completion sound | The host chime uses Windows system sounds. On other operating systems, use the available visual progress and notification features. |
+| No desktop notification | Check that your system permits DSH notifications. |
+| Check-back reminder did not ring while DSH was closed | DSH must be running to notify at the scheduled time; the documented catch-up window on reopening is 15 minutes. |
+
+The maintained compatibility range is `>=0.3.0-rc.2` and the maintainer verified DSH 0.4.0-rc.1; that declared range is not evidence that every future DSH version has been tested. Normal history samples contain only duration, step count, and timestamp. The optional history-import script reads local DSH session logs if you explicitly choose to run it.
+
+The source and this documentation remain MIT-licensed.
+
 ## 它解决什么问题
 
 DSH 原生只在这轮任务**结束之后**告诉你"用时 2 分 15 秒"；模型思考 / 写代码的过程中，输入框上方只有一行"深度求索中，用时 1 分 16 秒"，既没有进度条，也没有"还要多久"。已有的插件里：
